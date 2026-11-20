@@ -8,7 +8,8 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.sim.TalonFXSimState;
-// TODO 7a: Add the Motion Magic and gravity imports.
+import com.ctre.phoenix6.controls.MotionMagicVoltage;
+import com.ctre.phoenix6.signals.GravityTypeValue;
 import first.robot.generated.TunerConstants;
 
 import first.robot.Constants.ArmConstants;
@@ -18,13 +19,19 @@ public final class Arm extends SubsystemBase {
     private final ArmSim sim = new ArmSim();
     private final TalonFX motor = new TalonFX(ArmConstants.MOTOR_CAN_ID, TunerConstants.kCANBus);
     private double targetDegrees = ArmConstants . LOW_DEGREES;
+    private final MotionMagicVoltage positionRequest = new MotionMagicVoltage(0.0);
     private final TelemetryTable telemetry =
     Telemetry.getTable("Arm");
 
     public Arm() {
          var config = new TalonFXConfiguration();
         config.Feedback.SensorToMechanismRatio = ArmConstants.GEAR_RATIO;
-        // TODO 7c: Add gains and Motion Magic settings here.
+        config.Slot0.kP = 45.0;
+        config.Slot0.kV = 15.0;
+        config.Slot0.kG = 0.23;
+        config.Slot0.GravityType = GravityTypeValue.Arm_Cosine;
+        config.MotionMagic.MotionMagicCruiseVelocity = 0.45;
+        config.MotionMagic.MotionMagicAcceleration = 1.5;
 
          var status = motor.getConfigurator().apply(config);
         if (!status.isOK()) {
@@ -37,12 +44,13 @@ public final class Arm extends SubsystemBase {
     }
 
     public Command setAngleGoalCommand(double goal) {
-        return runOnce(() -> {setAngleGoal(goal));
+        return runOnce(() -> {setAngleGoal(goal);});
     }
 
     private void setAngleGoal(double goal) {
         targetDegrees = Math.clamp(goal, ArmConstants.MIN_DEGREES, ArmConstants.MAX_DEGREES);
-        //TODO 7d: Send the goal to the motor controller 
+        double goalTurns = targetDegrees / 360.0;
+    motor.setControl(positionRequest.withPosition(goalTurns));
     }
 
     @Override
