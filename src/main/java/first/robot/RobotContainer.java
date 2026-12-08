@@ -47,6 +47,7 @@ public class RobotContainer {
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
     private final Arm arm = new Arm();
+    private final Elevator elevator = new Elevator(); 
 
     /* Path follower */
     private final Selectable<Command> autoChooser;
