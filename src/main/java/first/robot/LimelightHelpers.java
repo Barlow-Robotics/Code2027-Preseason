@@ -927,8 +927,8 @@ public class LimelightHelpers {
         double tagDist = extractArrayEntry(poseArray, 9);
         double tagArea = extractArrayEntry(poseArray, 10);
         
-        // Convert server timestamp from microseconds to seconds and adjust for latency
-        double adjustedTimestamp = (timestamp / 1000000.0) - (latency / 1000.0);
+        // WPILib 2027: local NT timestamps are nanoseconds; camera latency is milliseconds.
+        double adjustedTimestamp = (timestamp / 1_000_000_000.0) - (latency / 1000.0);
     
         int valsPerFiducial = 7;
         int expectedTotalVals = 11 + valsPerFiducial * tagCount;
