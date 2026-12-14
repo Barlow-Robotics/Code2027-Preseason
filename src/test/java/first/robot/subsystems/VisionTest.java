@@ -19,6 +19,8 @@ class VisionTest {
     @Test void acceptsFreshSingleTagPoseIncludingFieldOrigin() {
         var estimate = measurement();
         assertTrue(Vision.isUsablePose(estimate, 10));
+        // Small NT time-sync error must not flicker the connected/valid indicators.
+        assertTrue(Vision.isUsablePose(estimate, 9.94));
         estimate.pose = new Pose2d();
         assertTrue(Vision.isUsablePose(estimate, 10));
     }

@@ -9,6 +9,8 @@ public final class Constants {
 
         public static final String CAMERA_NAME = "limelight";
         public static final double STALE_AFTER_SECONDS = 0.5;
+        // NT clock synchronization can put a received frame slightly ahead of local time.
+        public static final double CLOCK_TOLERANCE_SECONDS = 0.05;
     }
 
     public static final class ElevatorConstants {

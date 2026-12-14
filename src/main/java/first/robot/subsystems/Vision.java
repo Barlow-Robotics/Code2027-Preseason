@@ -49,7 +49,8 @@ public final class Vision extends SubsystemBase {
     }
 
     private static boolean isFresh(double ageSeconds) {
-        return ageSeconds >= 0 && ageSeconds <= VisionConstants.STALE_AFTER_SECONDS;
+        return ageSeconds >= -VisionConstants.CLOCK_TOLERANCE_SECONDS
+            && ageSeconds <= VisionConstants.STALE_AFTER_SECONDS;
     }
 
     // A fresh estimate is suitable for display, not automatically suitable for odometry fusion.
