@@ -27,6 +27,7 @@ import first.robot.generated.TunerConstants;
 import first.robot.subsystems.Arm;
 import first.robot.subsystems.CommandSwerveDrivetrain;
 import first.robot.subsystems.Elevator;
+import first.robot.subsystems.Vision;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -48,6 +49,7 @@ public class RobotContainer {
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
     private final Elevator elevator = new Elevator();
     private final Arm arm = new Arm();
+    private final Vision vision = new Vision();
 
     /* Path follower */
     private final Selectable<Command> autoChooser;

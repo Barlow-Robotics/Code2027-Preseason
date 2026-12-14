@@ -4,6 +4,13 @@ package first.robot;
 public final class Constants {
     private Constants() {}
 
+    public static final class VisionConstants {
+        private VisionConstants() {}
+
+        public static final String CAMERA_NAME = "limelight";
+        public static final double STALE_AFTER_SECONDS = 0.5;
+    }
+
     public static final class ElevatorConstants {
         private ElevatorConstants() {}
 

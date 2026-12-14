@@ -7,13 +7,9 @@ package first.robot;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.framework.TimedRobot;
-import org.wpilib.math.util.Units;
 
 import com.ctre.phoenix6.HootAutoReplay;
 import com.ctre.phoenix6.HootReplay;
-
-import com.limelightvision.Limelight;
-import com.limelightvision.PoseEstimateType;
 
 public class Robot extends TimedRobot {
     @SuppressWarnings("unused")
@@ -28,8 +24,6 @@ public class Robot extends TimedRobot {
         .withDriverStationReplay()
         .withJoystickReplay();
 
-    private final Limelight limelight = null; // new Limelight("limelight")
-
     public Robot() {
         container = new RobotContainer();
         addPeriodic(timeAndDSReplay::update, DEFAULT_PERIOD, -0.001);
@@ -39,25 +33,7 @@ public class Robot extends TimedRobot {
     public void robotPeriodic() {
         CommandScheduler.getInstance().run();
 
-        /*
-         * This example of adding Limelight is very simple and may not be sufficient for on-field use.
-         * Users typically need to provide a standard deviation that scales with the distance to target
-         * and changes with number of tags available.
-         *
-         * This example is sufficient to show that vision integration is possible, though exact implementation
-         * of how to use vision should be tuned per-robot and to the team's specification.
-         */
-        if (limelight != null) {
-            final var driveState = container.drivetrain.getState();
-            final double headingDeg = driveState.Pose.getRotation().getDegrees();
-            final double omegaRps = Units.radiansToRotations(driveState.Velocity.omega);
-
-            limelight.setRobotOrientation(headingDeg, Units.rotationsToDegrees(omegaRps), 0, 0, 0, 0, true);
-            final var llMeasurement = limelight.getPoseEstimate(PoseEstimateType.MT2_WPIBLUE);
-            if (llMeasurement.isValid() && Math.abs(omegaRps) < 2.0) {
-                container.drivetrain.addVisionMeasurement(llMeasurement.pose, llMeasurement.timestampSeconds);
-            }
-        }
+        // Vision publishes independently; the physical camera is not fused into desktop odometry.
     }
 
     @Override
